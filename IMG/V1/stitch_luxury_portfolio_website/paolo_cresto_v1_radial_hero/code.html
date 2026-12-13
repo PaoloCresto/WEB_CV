@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="it" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paolo Cresto — V1 Radial Hero</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-ruby': '#BC0148',
+        'brand-amber': '#FF751F',
+        'brand-crimson': '#800D12',
+        'brand-espresso': '#552000',
+        'brand-ivory': '#FEFFFF',
+        'primary': '#BC0148',
+        'on-primary': '#FEFFFF',
+        'primary-container': '#95031B',
+        'on-primary-container': '#FFD9DD',
+        'secondary': '#FF751F',
+        'on-secondary': '#1A0A06',
+        'secondary-container': '#552000',
+        'on-secondary-container': '#FFDBCB',
+        'tertiary': '#800D12',
+        'on-tertiary': '#FEFFFF',
+        'tertiary-container': '#400013',
+        'on-tertiary-container': '#FFDAD6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#140704',
+        'on-background': '#FEFFFF',
+        'surface': '#140704',
+        'surface-container-lowest': '#0D0402',
+        'surface-container-low': '#1E0C08',
+        'surface-container': '#29120D',
+        'surface-container-high': '#381A13',
+        'surface-container-highest': '#4A251C',
+        'on-surface': '#FEFFFF',
+        'on-surface-variant': '#E0BFB6',
+        'outline': '#8D7169',
+        'outline-variant': '#59413B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=PT+Mono&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Floating Top Bar -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant/60 bg-surface-container-lowest/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#hero" class="inline-flex items-center gap-gutter-md group rounded-full pr-gutter-sm">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-on-surface shadow-sm transition-transform duration-state-change group-hover:scale-105">
+            <svg viewBox="0 0 40 40" class="h-6 w-6" fill="none" aria-hidden="true">
+              <path d="M19 8C12.925 8 8 12.925 8 19C8 25.075 12.925 30 19 30V24.5C15.962 24.5 13.5 22.038 13.5 19C13.5 15.962 15.962 13.5 19 13.5C21.05 13.5 22.84 14.62 23.79 16.28H29.68C28.43 11.51 24.13 8 19 8Z" fill="#FF751F"></path>
+              <path d="M21 15H17V32H21.5V24.5H24.5C27.538 24.5 30 22.038 30 19.75C30 17.127 27.538 15 24.5 15H21ZM21.5 19H24.25C25.216 19 26 19.336 26 19.75C26 20.164 25.216 20.5 24.25 20.5H21.5V19Z" fill="#BC0148"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-body text-title-md uppercase tracking-widest text-on-surface" data-design-text-token="title-md">Paolo Cresto</span>
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Brand &amp; Digital Designer</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contacts" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-xl py-gutter-md text-on-primary transition-colors duration-state-change hover:bg-primary-container">
+            <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">Contatti</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Apri menu di navigazione" aria-expanded="false" aria-controls="mobile-menu-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface hover:border-secondary hover:text-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low px-page-margin py-gutter-lg">
+        <nav aria-label="Navigazione mobile" class="flex flex-col gap-gutter-sm">
+          <a href="#about" class="mobile-nav-link rounded-md px-gutter-md py-gutter-sm font-body text-title-md text-on-surface hover:bg-surface-container">About Me</a>
+          <a href="#skills" class="mobile-nav-link rounded-md px-gutter-md py-gutter-sm font-body text-title-md text-on-surface hover:bg-surface-container">Skills &amp; Qualifiche</a>
+          <a href="#experiences" class="mobile-nav-link rounded-md px-gutter-md py-gutter-sm font-body text-title-md text-on-surface hover:bg-surface-container">Esperienze</a>
+          <a href="#projects" class="mobile-nav-link rounded-md px-gutter-md py-gutter-sm font-body text-title-md text-on-surface hover:bg-surface-container">Progetti</a>
+          <a href="#collaborations" class="mobile-nav-link rounded-md px-gutter-md py-gutter-sm font-body text-title-md text-on-surface hover:bg-surface-container">Collaborazioni</a>
+          <a href="#contacts" class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center rounded-full bg-primary px-gutter-xl py-gutter-md font-body text-label-lg uppercase text-on-primary">Contattami ora</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1">
+
+      <!-- 1. RADIAL SVG-INSPIRED HERO WITH FULL-BLEED BACKGROUND IMAGE -->
+      <section id="hero" class="relative min-h-[760px] flex flex-col justify-between overflow-hidden border-b border-outline-variant/50 py-section">
+        <!-- Full-bleed Computer Background Image (NOT in a separate overlay box) -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDE7yNNymobFXXtncCnlCvlFxCqzhVJEFGDorKPAxZCcZ5g67qp4Abwa63kmzy-iuGSbT7aNGrQSgifTQhYnsit6tNaXt0jY9OLqebXMPbapmzyBLUZ8aWSQh_A4G-qM8ZZfGB-RT6MdrYkhRDkmCahzXtOayAKzwd7Wu3hFhB_9ic3ncdc89Y_0ScbBh59Bc_GDpoHHczWzY5rHDNVahM9lL-Tis3CPkM25birsE7dbbl9U6Bs8aDllcpU0w" alt="Postazione di lavoro Paolo Cresto con portfolio di brand design illuminato da luce calda ambrata" class="absolute inset-0 w-full h-full object-cover object-center">
+        <!-- Warm Obsidian-Amber Gradient Scrim for readability -->
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/90 via-surface-container-lowest/65 to-surface-container-lowest/45"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-surface-container-lowest/60"></div>
+
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <!-- Top-Left Monumental Title Block (matching home_page-13cbc5.svg) -->
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <div class="inline-flex items-center gap-gutter-sm self-start rounded-full border border-outline-variant bg-surface-container/90 px-gutter-md py-gutter-xs">
+              <span class="h-2 w-2 rounded-full bg-secondary" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Torino • Portfolio Personale</span>
+            </div>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight text-balance">
+              <span class="text-on-surface">Paolo </span><span class="text-secondary">Cresto</span>
+            </h1>
+            <p class="font-body text-title-lg uppercase tracking-widest text-secondary" data-design-text-token="title-lg">
+              Brand &amp; Digital Designer
+            </p>
+            <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              Trasformo idee e obiettivi commerciali in identità visive riconoscibili, funzionali e orientate ai risultati — unendo grafica editoriale, AI visiva e rigore strategico.
+            </p>
+          </div>
+
+          <!-- Radial Hub-and-Spoke Large Pill Buttons around Central PC Monogram -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center py-gutter-lg">
+            <!-- Left Wing Pills -->
+            <div class="lg:col-span-4 flex flex-col items-stretch sm:items-start gap-gutter-lg">
+              <a href="#contacts" class="inline-flex items-center justify-between gap-gutter-md rounded-full bg-on-surface px-gutter-xl py-gutter-md text-on-secondary shadow-xl transition-transform duration-state-change hover:scale-105 hover:bg-secondary">
+                <span class="font-body text-title-md uppercase tracking-wider" data-design-text-token="title-md">Contacts</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+              </a>
+              <a href="#experiences" class="lg:ml-gutter-xl inline-flex items-center justify-between gap-gutter-md rounded-full bg-on-surface px-gutter-xl py-gutter-md text-on-secondary shadow-xl transition-transform duration-state-change hover:scale-105 hover:bg-secondary">
+                <span class="font-body text-title-md uppercase tracking-wider" data-design-text-token="title-md">Experiences</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rocket_launch</span>
+              </a>
+              <a href="#about" class="inline-flex items-center justify-between gap-gutter-md rounded-full bg-on-surface px-gutter-xl py-gutter-md text-on-secondary shadow-xl transition-transform duration-state-change hover:scale-105 hover:bg-secondary">
+                <span class="font-body text-title-md uppercase tracking-wider" data-design-text-token="title-md">About Me</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+              </a>
+            </div>
+
+            <!-- Center Signature PC Play-Node -->
+            <div class="lg:col-span-4 flex items-center justify-center py-gutter-md">
+              <a href="#about" aria-label="Vai alla sezione About Me" class="inline-flex h-28 w-28 items-center justify-center rounded-xl bg-on-surface shadow-2xl border-4 border-secondary/60 transition-transform duration-state-change hover:scale-110">
+                <svg viewBox="0 0 40 40" class="h-14 w-14" fill="none" aria-hidden="true">
+                  <path d="M19 8C12.925 8 8 12.925 8 19C8 25.075 12.925 30 19 30V24.5C15.962 24.5 13.5 22.038 13.5 19C13.5 15.962 15.962 13.5 19 13.5C21.05 13.5 22.84 14.62 23.79 16.28H29.68C28.43 11.51 24.13 8 19 8Z" fill="#FF751F"></path>
+                  <path d="M21 15H17V32H21.5V24.5H24.5C27.538 24.5 30 22.038 30 19.75C30 17.127 27.538 15 24.5 15H21ZM21.5 19H24.25C25.216 19 26 19.336 26 19.75C26 20.164 25.216 20.5 24.25 20.5H21.5V19Z" fill="#BC0148"></path>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Right Wing Pills -->
+            <div class="lg:col-span-4 flex flex-col items-stretch sm:items-end gap-gutter-lg">
+              <a href="#skills" class="inline-flex items-center justify-between gap-gutter-md rounded-full bg-on-surface px-gutter-xl py-gutter-md text-on-secondary shadow-xl transition-transform duration-state-change hover:scale-105 hover:bg-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+                <span class="font-body text-title-md uppercase tracking-wider" data-design-text-token="title-md">Skills</span>
+              </a>
+              <a href="#collaborations" class="lg:mr-gutter-xl inline-flex items-center justify-between gap-gutter-md rounded-full bg-on-surface px-gutter-xl py-gutter-md text-on-secondary shadow-xl transition-transform duration-state-change hover:scale-105 hover:bg-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">handshake</span>
+                <span class="font-body text-title-md uppercase tracking-wider" data-design-text-token="title-md">Collaborations</span>
+              </a>
+              <a href="#projects" class="inline-flex items-center justify-between gap-gutter-md rounded-full bg-on-surface px-gutter-xl py-gutter-md text-on-secondary shadow-xl transition-transform duration-state-change hover:scale-105 hover:bg-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder_open</span>
+                <span class="font-body text-title-md uppercase tracking-wider" data-design-text-token="title-md">Projects</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT ME SECTION (Asymmetric Crimson Left Bleed + Video Right) -->
+      <section id="about" class="py-section lg:py-section-lg border-b border-outline-variant/50 bg-tertiary-container">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">01 • Profilo &amp; Metodo</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface" data-design-text-token="display-md">About Me</h2>
+            </div>
+            <div class="flex flex-col gap-gutter-md font-body text-body-lg text-on-tertiary-container text-pretty max-w-prose">
+              <p data-design-text-token="body-lg">
+                Sono <strong class="text-on-surface">Paolo Cresto</strong>, Brand &amp; Visual Designer freelance. Il mio lavoro consiste nel trasformare idee e obiettivi commerciali in identità visive riconoscibili, funzionali e orientate ai risultati. Non credo nel design fine a se stesso.
+              </p>
+              <p data-design-text-token="body-lg">
+                Il mio background unisce la solidità tecnica della grafica editoriale e della prestampa all&#39;uso avanzato dell&#39;Intelligenza Artificiale per la creazione e l&#39;animazione visiva. Ciò che definisce davvero il mio metodo è l&#39;attenzione alla strategia: grazie alle esperienze nella consulenza immobiliare e alla mia passione per l&#39;analisi finanziaria, affronto ogni progetto valutandone l&#39;impatto economico, il target e la sostenibilità.
+              </p>
+              <p data-design-text-token="body-lg">
+                Che si tratti di definire un logo, impaginare un catalogo o sviluppare contenuti digitali, porto sul tavolo ascolto attivo, rispetto rigoroso delle scadenze e la stessa disciplina che applico nel mio percorso parallelo come <em class="text-on-surface">Personal Trainer di II livello</em> presso l&#39;Accademia Italiana Fitness (Albo Nazionale AIF n. 66460, diplomi AIF, Libertas e MSP Italia — CONI BI001, tesserino tecnico 2026): obiettivi chiari, zero improvvisazione e massima cura per il dettaglio.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div role="button" tabindex="0" id="open-showreel-btn" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group relative flex flex-col justify-between gap-gutter-lg rounded-xl border border-outline-variant bg-surface-container p-gutter-md transition-colors duration-state-change hover:border-secondary cursor-pointer">
+              <div class="relative overflow-hidden rounded-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDO_kvb7eIWQRySVZhgxsKiKsqcOKaNcFSJ_wJlRklWUyH3phUEBFh02Vqv8NnxgAvADdTefjzdZEE8DUsZ3ulpp_tT6mAdzMjOX3bMavg987fUReE5zQN-15DxwPD8PjxJD02Atq2Z9ftFMK7ssBnlD32SDmvC0g2XN7tcNo4MahX_NpwjCHP4sSXoU7GfjiDQ8pUeQ5YbMwN-rmMWZzUdoxlf9WmS00-e3w63pMiSevFzZrioxABvgZpfPYgq" alt="Anteprima presentazione video di Paolo Cresto" class="w-full aspect-[4/3] object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 bg-surface-container-lowest/40 flex items-center justify-center">
+                  <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-secondary text-on-secondary shadow-lg transition-transform duration-state-change group-hover:scale-110">
+                    <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md px-gutter-sm pb-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Presentazione</span>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Scopri il mio approccio</h3>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">arrow_outward</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SKILLS SECTION (Side-by-side Split: 4 Pillars Left, Tabs & Bars Right) -->
+      <section id="skills" class="py-section lg:py-section-lg border-b border-outline-variant/50">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">02 • Competenze &amp; Formazione</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface" data-design-text-token="display-md">Skills</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Un profilo multidisciplinare che integra direzione creativa, padronanza tecnica dei software, analisi di business e disciplina atletica.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left 5 cols: 4 Core Skill Pillars stacked -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container p-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">brush</span>
+                  <h3 class="font-body text-title-lg uppercase text-on-surface" data-design-text-token="title-lg">Brand &amp; Visual Designer</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Identità di marca e logo design • Direzione visiva • Impaginazione editoriale e pubblicitaria • Preparazione file e gestione prestampa.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container p-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">auto_fix_high</span>
+                  <h3 class="font-body text-title-lg uppercase text-on-surface" data-design-text-token="title-lg">Tecnologia &amp; Innovazione</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Generazione e animazione visiva tramite strumenti di Intelligenza Artificiale • Progettazione grafica digitale per social media e web.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container p-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">query_stats</span>
+                  <h3 class="font-body text-title-lg uppercase text-on-surface" data-design-text-token="title-lg">Strategia &amp; Business</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Analisi di mercato e del target • Problem solving creativo • Valutazione economica e ottimizzazione delle risorse di progetto.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container p-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">handshake</span>
+                  <h3 class="font-body text-title-lg uppercase text-on-surface" data-design-text-token="title-lg">Soft Skills &amp; Relazione</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ascolto attivo e consulenza al cliente • Confronto e mediazione delle idee • Disciplina, gestione del tempo e rispetto rigoroso delle scadenze.</p>
+              </article>
+            </div>
+
+            <!-- Right 7 cols: Interactive Tabs -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Specializzazioni tecniche" class="inline-flex flex-wrap gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low p-gutter-xs self-start">
+                <button role="tab" id="tab-design-skills" aria-selected="true" aria-controls="panel-design-skills" tabindex="0" class="skill-tab-btn rounded-full bg-secondary px-gutter-lg py-gutter-sm text-on-secondary transition-colors duration-state-change">
+                  <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">Brand &amp; Digital Designer</span>
+                </button>
+                <button role="tab" id="tab-pt-skills" aria-selected="false" aria-controls="panel-pt-skills" tabindex="-1" class="skill-tab-btn rounded-full px-gutter-lg py-gutter-sm text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+                  <span class="font-body text-label-lg uppercase" data-design-text-token="label-lg">Personal Trainer</span>
+                </button>
+              </div>
+
+              <div role="tabpanel" id="panel-design-skills" aria-labelledby="tab-design-skills" tabindex="0" class="rounded-xl border border-outline-variant bg-tertiary-container p-gutter-xl flex flex-col gap-gutter-xl">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">CNOS-FAP Valdocco — Torino</span>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Qualifica Professionale Triennale in Graphic Design</h3>
+                  <p class="font-body text-body-md text-on-tertiary-container text-pretty" data-design-text-token="body-md">
+                    Percorso formativo triennale dedicato ai fondamenti della comunicazione visiva, tipografia, grafica editoriale, software di progettazione e gestione del flusso di lavoro grafico e di stampa.
+                  </p>
+                </div>
+
+                <div class="rounded-lg bg-primary p-gutter-xl flex flex-col gap-gutter-lg">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-secondary bg-surface-container-lowest font-body text-title-md text-secondary">Ai</span>
+                    <div class="flex-1 flex flex-col gap-gutter-xs">
+                      <div class="flex items-center justify-between"><span class="font-body text-title-md text-on-primary">Adobe Illustrator</span><span class="font-label text-label-sm text-on-primary tabular-nums">90 / 100</span></div>
+                      <div class="h-2.5 w-full rounded-full bg-surface-container-lowest/40 overflow-hidden"><div class="h-full w-[90%] rounded-full bg-on-primary"></div></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-on-primary/50 bg-surface-container-lowest font-body text-title-md text-on-primary">Ps</span>
+                    <div class="flex-1 flex flex-col gap-gutter-xs">
+                      <div class="flex items-center justify-between"><span class="font-body text-title-md text-on-primary">Adobe Photoshop</span><span class="font-label text-label-sm text-on-primary tabular-nums">80 / 100</span></div>
+                      <div class="h-2.5 w-full rounded-full bg-surface-container-lowest/40 overflow-hidden"><div class="h-full w-[80%] rounded-full bg-on-primary"></div></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-on-primary/50 bg-surface-container-lowest font-body text-title-md text-on-primary">Id</span>
+                    <div class="flex-1 flex flex-col gap-gutter-xs">
+                      <div class="flex items-center justify-between"><span class="font-body text-title-md text-on-primary">Adobe InDesign</span><span class="font-label text-label-sm text-on-primary tabular-nums">70 / 100</span></div>
+                      <div class="h-2.5 w-full rounded-full bg-surface-container-lowest/40 overflow-hidden"><div class="h-full w-[70%] rounded-full bg-on-primary"></div></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-secondary bg-surface-container-lowest font-label text-title-md text-secondary">&lt;/&gt;</span>
+                    <div class="flex-1 flex flex-col gap-gutter-xs">
+                      <div class="flex items-center justify-between"><span class="font-body text-title-md text-on-primary">Web Design &amp; Front-end</span><span class="font-label text-label-sm text-on-primary tabular-nums">80 / 100</span></div>
+                      <div class="h-2.5 w-full rounded-full bg-surface-container-lowest/40 overflow-hidden"><div class="h-full w-[80%] rounded-full bg-on-primary"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="panel-pt-skills" aria-labelledby="tab-pt-skills" tabindex="0" hidden class="rounded-xl border border-outline-variant bg-tertiary-container p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Accademia Italiana Fitness (AIF)</span>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Personal Trainer II Livello / Istruttore</h3>
+                  <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-tertiary-container">
+                    <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md mt-0.5" aria-hidden="true">verified</span><span>Iscrizione Albo Nazionale AIF: <strong class="text-on-surface tabular-nums">n. 66460</strong></span></li>
+                    <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md mt-0.5" aria-hidden="true">workspace_premium</span><span>Diplomi di Qualifica: AIF, Libertas, MSP Italia — Disciplina: Ginnastica finalizzata alla salute e al fitness (Cod. CONI BI001)</span></li>
+                    <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md mt-0.5" aria-hidden="true">badge</span><span>Tesserino Tecnico AIF: Anno Sportivo 2026 (Livello II) — Programmazione personalizzata e anatomia funzionale.</span></li>
+                  </ul>
+                </div>
+                <div class="rounded-lg bg-primary p-gutter-xl flex flex-col gap-gutter-sm">
+                  <h4 class="font-headline text-headline-md text-on-primary">Cultura della Disciplina &amp; Benessere</h4>
+                  <p class="font-body text-body-md text-on-primary text-pretty">L&#39;allenamento costante mi ha trasmesso il valore del metodo, della pazienza e della dedizione quotidiana verso obiettivi tangibili.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EXPERIENCES SECTION (Staggered Cascade) -->
+      <section id="experiences" class="py-section lg:py-section-lg border-b border-outline-variant/50 bg-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">03 • Percorso Professionale</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface" data-design-text-token="display-md">Experiences</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">Tre ambiti complementari che formano una visione solida: creatività applicata, analisi economica e rigore esecutivo.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
+            <article data-component-id="card-experience" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-lg rounded-xl bg-primary p-gutter-xl text-on-primary">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-on-primary-container">2020 — Presente</span><span class="material-symbols-outlined text-on-primary" aria-hidden="true">design_services</span></div>
+                <h3 class="font-headline text-headline-md text-on-primary">Brand &amp; Visual Designer Freelance</h3>
+              </header>
+              <p class="font-body text-body-md text-on-primary-container text-pretty">Progettazione di identità visive complete, loghi, cataloghi editoriali e preparazione tecnica per la prestampa. Integrazione di workflow AI per la generazione e animazione di contenuti visivi ad alto impatto per brand e agenzie.</p>
+            </article>
+
+            <article data-component-id="card-experience" data-component-type="card" data-component-variant="elevated" class="md:mt-gutter-xl flex flex-col justify-between gap-gutter-lg rounded-xl bg-on-surface p-gutter-xl text-on-secondary">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-primary">Strategia &amp; Analisi</span><span class="material-symbols-outlined text-primary" aria-hidden="true">apartment</span></div>
+                <h3 class="font-headline text-headline-md text-on-secondary">Consulenza Immobiliare &amp; Analisi Finanziaria</h3>
+              </header>
+              <p class="font-body text-body-md text-secondary-container text-pretty">Esperienza diretta nella consulenza immobiliare, valutazione degli asset e analisi del mercato. Un bagaglio analitico che applico oggi a ogni progetto di design per valutare ROI, sostenibilità e posizionamento commerciale.</p>
+            </article>
+
+            <article data-component-id="card-experience" data-component-type="card" data-component-variant="elevated" class="md:mt-section flex flex-col justify-between gap-gutter-lg rounded-xl bg-secondary p-gutter-xl text-on-secondary">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-secondary-container">AIF n. 66460 • 2026</span><span class="material-symbols-outlined text-on-secondary" aria-hidden="true">fitness_center</span></div>
+                <h3 class="font-headline text-headline-md text-on-secondary">Personal Trainer II Livello &amp; Istruttore</h3>
+              </header>
+              <p class="font-body text-body-md text-secondary-container text-pretty">Programmazione personalizzata, studio di anatomia funzionale e gestione degli obiettivi a medio-lungo termine. Un percorso parallelo che rafforza ascolto attivo, metodo e costanza operativa.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MY PROJECTS SECTION — HORIZONTALLY SCROLLABLE GALLERY -->
+      <section id="projects" class="py-section lg:py-section-lg border-b border-outline-variant/50">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">04 • Galleria Orizzontale</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface" data-design-text-token="display-md">
+                <span class="text-secondary">My </span>Projects
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div role="group" aria-label="Filtra progetti per categoria" class="flex flex-wrap gap-gutter-sm">
+                <button type="button" data-filter="all" class="project-filter-btn rounded-full bg-primary px-gutter-lg py-gutter-sm font-body text-label-lg uppercase text-on-primary">Tutti</button>
+                <button type="button" data-filter="brand" class="project-filter-btn rounded-full border border-outline-variant bg-surface-container px-gutter-lg py-gutter-sm font-body text-label-lg uppercase text-on-surface-variant hover:border-secondary hover:text-on-surface">Brand</button>
+                <button type="button" data-filter="editorial" class="project-filter-btn rounded-full border border-outline-variant bg-surface-container px-gutter-lg py-gutter-sm font-body text-label-lg uppercase text-on-surface-variant hover:border-secondary hover:text-on-surface">Editoriale</button>
+                <button type="button" data-filter="ai" class="project-filter-btn rounded-full border border-outline-variant bg-surface-container px-gutter-lg py-gutter-sm font-body text-label-lg uppercase text-on-surface-variant hover:border-secondary hover:text-on-surface">AI &amp; Digital</button>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button id="scroll-prev-btn" type="button" aria-label="Scorri progetti a sinistra" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface hover:border-secondary hover:text-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+                </button>
+                <button id="scroll-next-btn" type="button" aria-label="Scorri progetti a destra" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface hover:border-secondary hover:text-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Snap-Scroll Gallery -->
+          <div id="projects-carousel" class="flex overflow-x-auto snap-x snap-mandatory gap-gutter-lg pb-gutter-md no-scrollbar">
+            <article data-category="brand" data-project-title="Aurelia Atelier — Brand Identity" data-project-category="Brand Identity &amp; Packaging" data-project-desc="Sistema completo di identità visiva per una maison torinese: logotipo geometrico, biglietti da visita con lamina rame su cartoncino cotone nero e packaging coordinato pronto per la prestampa." data-project-img="../../images/project_brand_identity.jpg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card w-[320px] sm:w-[400px] shrink-0 snap-start group flex flex-col justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container p-gutter-md transition-colors duration-state-change hover:border-secondary cursor-pointer">
+              <div class="overflow-hidden rounded-lg"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDCtktjQDZhLIg8ilr04lXHIVsYwNVw3rFoN3fKFgAoz6xuvDFYLDlXx2XNL6XsA_f74PA62cpPo7mDCZKrkBH5491iTSMnqN0jtHVLX3YoeNj0eIT1JUs93vsewiSLW_ZQjTuJipeSOXLN37heA3WZJYFg9w9C6wKNEFc3xPoPiTjkUgq_XPAbzdLy0O9Xqfadp-Oglc4ULzAnh8aFsqZbBSirr1LHh6Kb-LQ0NFvbrhAmo8JgO21oJOfniRxvUeE" alt="Aurelia Atelier Brand Identity" class="w-full aspect-[4/3] object-cover transition-transform duration-surface-enter group-hover:scale-105"></div>
+              <div class="flex flex-col gap-gutter-xs px-gutter-sm pb-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-secondary">Brand Identity</span><span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" aria-hidden="true">arrow_outward</span></div>
+                <h3 class="font-headline text-headline-md text-on-surface">Aurelia Atelier</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Identità di marca, stationery tattile e direzione visiva coordinata.</p>
+              </div>
+            </article>
+
+            <article data-category="editorial" data-project-title="Monografia Architettonica — Catalogo" data-project-category="Grafica Editoriale &amp; Prestampa" data-project-desc="Impaginazione editoriale di un catalogo di design e architettura in tiratura limitata: griglia svizzera a 12 colonne, gestione profili colore CMYK e supervisione diretta di stampa." data-project-img="../../images/project_editorial_catalog.jpg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card w-[320px] sm:w-[400px] shrink-0 snap-start group flex flex-col justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container p-gutter-md transition-colors duration-state-change hover:border-secondary cursor-pointer">
+              <div class="overflow-hidden rounded-lg"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBBH7xoVvyQi3acCj71kkei92klRGij5uCKLnR3N8GPSTbWZLpRHqHImvx58eRdE5Qaz-cgE0bwNNlQ2FtSUYvY4vE-T8DSLHPp-bRYCz1VeBb5-pAAvz0uQzO0b5nTiNeYpQ7kpM_Mvq4WIOON2LznQxB19RVzBQAba5mRRlqLjZm5RxApl1nM2QlGQnGvgHTaVPTfG1b-kC2Vx6ePSEyQkA86RtAzXzAB_TrbQ5IGNSZ3BKwdtUjYTofFZySkTmozzWY" alt="Monografia Architettonica Catalogo Editoriale" class="w-full aspect-[4/3] object-cover transition-transform duration-surface-enter group-hover:scale-105"></div>
+              <div class="flex flex-col gap-gutter-xs px-gutter-sm pb-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-secondary">Editoriale</span><span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" aria-hidden="true">arrow_outward</span></div>
+                <h3 class="font-headline text-headline-md text-on-surface">Monografia Architettonica</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Layout editoriale, tipografia e preparazione esecutiva per la stampa.</p>
+              </div>
+            </article>
+
+            <article data-category="ai" data-project-title="Crimson Resonance — AI Visual Campaign" data-project-category="AI Generation &amp; Art Direction" data-project-desc="Campagna visiva sperimentale realizzata tramite pipeline di Intelligenza Artificiale generativa e post-produzione avanzata, pensata per il lancio digitale di un brand luxury." data-project-img="../../images/project_ai_visual.jpg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card w-[320px] sm:w-[400px] shrink-0 snap-start group flex flex-col justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container p-gutter-md transition-colors duration-state-change hover:border-secondary cursor-pointer">
+              <div class="overflow-hidden rounded-lg"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCyBRsoguYHZZs9fsOJ_yX1NsJCQN8aX42MwHIWtloVYZ5aGjn4sahDI74ICCgyE7pggKIZpc1LLSmP12DSMyE4d4v5lA4pZMS_mXC_PjG2SBAUZQkgk9UIWrGn1aBGDInJMPoduoHSbzb-UPKoL5PCHHHVQwhOUj0b4HiOBagIcIKhKjTCg-OynpMWtnHdLc-Uq7oKYzlOcdpcitonfGXNybZUyLKDP5ycU136MrDQ905IXNgsrTJwAmbd" alt="Crimson Resonance AI Visual Campaign" class="w-full aspect-[4/3] object-cover transition-transform duration-surface-enter group-hover:scale-105"></div>
+              <div class="flex flex-col gap-gutter-xs px-gutter-sm pb-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-secondary">AI &amp; Digital</span><span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" aria-hidden="true">arrow_outward</span></div>
+                <h3 class="font-headline text-headline-md text-on-surface">Crimson Resonance</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Creazione e animazione visiva con AI generativa per social e web.</p>
+              </div>
+            </article>
+
+            <article data-category="brand" data-project-title="Residenze Sabaude — Real Estate Branding" data-project-category="Strategia Immobiliare &amp; Brand Design" data-project-desc="Posizionamento visivo e materiale promozionale per un complesso residenziale di pregio a Torino, unendo conoscenza del mercato immobiliare e direzione artistica." data-project-img="../../images/project_real_estate.jpg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card w-[320px] sm:w-[400px] shrink-0 snap-start group flex flex-col justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container p-gutter-md transition-colors duration-state-change hover:border-secondary cursor-pointer">
+              <div class="overflow-hidden rounded-lg"><img src="https://lh3.googleusercontent.com/aida/ALJJyrC6_fK3n9G-bwfTs9WdcdR-k97D5_kAEyB6um-1EhyANXKZOvOihDRHUWOaGjKtAMUyxIli88IJjZ8ZnI0A4Pv8_RywbvVPUUBCAzEdCAieu6rILBZxJdin83rWmMF6HHvkIItrzVWLrBjY6iommLD9zpd3qXu8OSa3uumJhLxrNR7e9fLkEoqupjg2WU99So4swEkS_NlrUj7BITEmsy9-5A8Ku9szgrlHddRKzRHFmwFpKOAsETRPLOQHSOk" alt="Residenze Sabaude Real Estate Branding" class="w-full aspect-[4/3] object-cover transition-transform duration-surface-enter group-hover:scale-105"></div>
+              <div class="flex flex-col gap-gutter-xs px-gutter-sm pb-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-secondary">Real Estate</span><span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" aria-hidden="true">arrow_outward</span></div>
+                <h3 class="font-headline text-headline-md text-on-surface">Residenze Sabaude</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Visual identity e dossier di presentazione per il settore immobiliare.</p>
+              </div>
+            </article>
+
+            <article data-category="ai" data-project-title="Digital Showcase &amp; Portfolio System" data-project-category="Digital Design &amp; Web Experience" data-project-desc="Progettazione di un ecosistema digitale modulare ad alto contrasto, pensato per valorizzare case study fotografici con navigazione fluida su desktop e mobile." data-project-img="../../images/hero_laptop_studio.jpg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card w-[320px] sm:w-[400px] shrink-0 snap-start group flex flex-col justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container p-gutter-md transition-colors duration-state-change hover:border-secondary cursor-pointer">
+              <div class="overflow-hidden rounded-lg"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDE7yNNymobFXXtncCnlCvlFxCqzhVJEFGDorKPAxZCcZ5g67qp4Abwa63kmzy-iuGSbT7aNGrQSgifTQhYnsit6tNaXt0jY9OLqebXMPbapmzyBLUZ8aWSQh_A4G-qM8ZZfGB-RT6MdrYkhRDkmCahzXtOayAKzwd7Wu3hFhB_9ic3ncdc89Y_0ScbBh59Bc_GDpoHHczWzY5rHDNVahM9lL-Tis3CPkM25birsE7dbbl9U6Bs8aDllcpU0w" alt="Digital Showcase e Portfolio System" class="w-full aspect-[4/3] object-cover transition-transform duration-surface-enter group-hover:scale-105"></div>
+              <div class="flex flex-col gap-gutter-xs px-gutter-sm pb-gutter-sm">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm uppercase text-secondary">Web &amp; Digital</span><span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" aria-hidden="true">arrow_outward</span></div>
+                <h3 class="font-headline text-headline-md text-on-surface">Digital Showcase System</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Architettura dell&#39;informazione, UI design luxury e prototipazione interattiva.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. COLLABORAZIONI SECTION -->
+      <section id="collaborations" class="py-section lg:py-section-lg bg-primary-container border-b border-outline-variant/50">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-on-primary-container">05 • Partnership &amp; Agenzie</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md uppercase text-on-primary">Collaborazioni</h2>
+            </div>
+            <div class="h-px w-24 bg-on-primary/50" aria-hidden="true"></div>
+            <p class="font-body text-body-lg text-on-primary text-pretty max-w-prose">Credo nelle collaborazioni che funzionano perché ognuno porta al tavolo ciò che sa fare meglio. Come Brand &amp; Visual Designer freelance affianco agenzie creative, studi di comunicazione e aziende che cercano un supporto operativo affidabile, veloce e già abituato ai ritmi del progetto.</p>
+            <p class="font-body text-body-lg text-on-primary-container text-pretty max-w-prose">Mi inserisco nei flussi di lavoro esistenti senza attriti: dallo sviluppo di identità visive e layout editoriali fino alla preparazione tecnica per la prestampa e alla creazione di contenuti visivi tramite Intelligenza Artificiale. Lavoro con metodo, ascolto attivo e rispetto rigoroso delle scadenze, trasformando il brief in risultati concreti.</p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-gutter-lg rounded-xl bg-on-surface p-gutter-xl text-on-secondary shadow-xl">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-primary">Nuovo Progetto</span>
+                <h3 class="font-headline text-headline-md uppercase text-primary">Parliamo di un progetto</h3>
+              </header>
+              <p class="font-body text-body-md text-secondary-container text-pretty">Hai un picco di lavoro, un progetto da sbloccare o un&#39;idea che cerca una direzione visiva solida? Che si tratti di una collaborazione spot o di un supporto continuativo per il tuo team, affrontiamo insieme obiettivi, tempi e risorse con la massima trasparenza. Scrivimi due righe su ciò di cui hai bisogno: ti rispondo in tempi rapidi per capire come posso darti una mano concreta.</p>
+              <footer class="pt-gutter-sm">
+                <a href="#contacts" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-xl py-gutter-md text-on-primary hover:bg-primary-container">
+                  <span class="font-body text-label-lg uppercase">Contattami ora</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONTACTS SECTION -->
+      <section id="contacts" class="py-section lg:py-section-lg bg-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary">06 • Contatti Diretti</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">My <span class="text-secondary">Contacts</span></h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container p-gutter-lg">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-on-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span></span>
+                  <div class="flex flex-col"><span class="font-label text-label-sm uppercase text-on-surface-variant">Email</span><a href="mailto:paolo.cresto1045@gmail.com" class="font-body text-title-lg text-on-surface hover:text-secondary">paolo.cresto1045@gmail.com</a></div>
+                </div>
+                <button id="copy-email-btn" type="button" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-on-surface-variant hover:border-secondary hover:text-secondary">Copia</button>
+              </div>
+
+              <div class="flex items-center gap-gutter-md rounded-lg border border-outline-variant bg-surface-container p-gutter-lg">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-on-secondary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span></span>
+                <div class="flex flex-col"><span class="font-label text-label-sm uppercase text-on-surface-variant">Telefono</span><a href="tel:+393473140794" class="font-body text-title-lg text-on-surface hover:text-secondary tabular-nums">+39 347 314 0794</a></div>
+              </div>
+
+              <div class="flex items-center gap-gutter-md rounded-lg border border-outline-variant bg-surface-container p-gutter-lg">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-tertiary text-on-tertiary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span></span>
+                <div class="flex flex-col"><span class="font-label text-label-sm uppercase text-on-surface-variant">Sede Operativa</span><span class="font-body text-title-lg text-on-surface">Torino / Robassomero (Italy)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-lg">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-gutter-lg rounded-xl border border-outline-variant bg-surface-container p-gutter-xl hover:border-secondary hover:bg-surface-container-high">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-on-primary"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span></span>
+                <div class="flex flex-col"><span class="font-label text-label-sm uppercase text-secondary">Social &amp; Visuals</span><span class="font-headline text-headline-md text-on-surface">Instagram</span></div>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" aria-hidden="true">arrow_outward</span>
+            </a>
+
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-gutter-lg rounded-xl border border-outline-variant bg-surface-container p-gutter-xl hover:border-secondary hover:bg-surface-container-high">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-on-secondary"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">work</span></span>
+                <div class="flex flex-col"><span class="font-label text-label-sm uppercase text-secondary">Network &amp; CV</span><span class="font-headline text-headline-md text-on-surface">LinkedIn</span></div>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-outline-variant/60 bg-surface-container-lowest py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm text-on-surface-variant">© 2026 Paolo Cresto — Brand &amp; Digital Designer. Tutti i diritti riservati.</span>
+        <a href="#hero" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-secondary hover:text-on-surface"><span>Torna su</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span></a>
+      </div>
+    </footer>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/85 p-page-margin">
+      <div class="w-full max-w-2xl rounded-xl border border-outline-variant bg-surface-container p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs"><span id="modal-category" class="font-label text-label-sm uppercase text-secondary">Categoria</span><h3 id="modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Titolo Progetto</h3></div>
+          <button id="close-modal-btn" type="button" aria-label="Chiudi dettaglio" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-secondary hover:text-secondary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>
+        </div>
+        <img id="modal-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDE7yNNymobFXXtncCnlCvlFxCqzhVJEFGDorKPAxZCcZ5g67qp4Abwa63kmzy-iuGSbT7aNGrQSgifTQhYnsit6tNaXt0jY9OLqebXMPbapmzyBLUZ8aWSQh_A4G-qM8ZZfGB-RT6MdrYkhRDkmCahzXtOayAKzwd7Wu3hFhB_9ic3ncdc89Y_0ScbBh59Bc_GDpoHHczWzY5rHDNVahM9lL-Tis3CPkM25birsE7dbbl9U6Bs8aDllcpU0w" alt class="w-full aspect-video object-cover rounded-lg border border-outline-variant">
+        <p id="modal-desc" class="font-body text-body-lg text-on-surface-variant text-pretty"></p>
+        <div class="flex justify-end"><a href="#contacts" id="modal-cta-link" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-xl py-gutter-md font-body text-label-lg uppercase text-on-primary hover:bg-primary-container"><span>Richiedi un progetto simile</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a></div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="a18333314d7feae6===../../images/about_showreel_cover.jpg">
+    (function () {
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) { mobileDrawer.removeAttribute('hidden'); mobileToggle.setAttribute('aria-expanded', 'true'); }
+          else { mobileDrawer.setAttribute('hidden', ''); mobileToggle.setAttribute('aria-expanded', 'false'); }
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => {
+          mobileDrawer.setAttribute('hidden', ''); mobileToggle.setAttribute('aria-expanded', 'false');
+        }));
+      }
+
+      const tabButtons = document.querySelectorAll('.skill-tab-btn');
+      tabButtons.forEach(btn => btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.setAttribute('aria-selected', 'false'); b.setAttribute('tabindex', '-1');
+          b.classList.remove('bg-secondary', 'text-on-secondary'); b.classList.add('text-on-surface-variant');
+          const p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.setAttribute('hidden', '');
+        });
+        btn.setAttribute('aria-selected', 'true'); btn.setAttribute('tabindex', '0');
+        btn.classList.add('bg-secondary', 'text-on-secondary'); btn.classList.remove('text-on-surface-variant');
+        const active = document.getElementById(btn.getAttribute('aria-controls')); if (active) active.removeAttribute('hidden');
+      }));
+
+      const filterButtons = document.querySelectorAll('.project-filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+      filterButtons.forEach(btn => btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => { b.classList.remove('bg-primary', 'text-on-primary'); b.classList.add('border', 'border-outline-variant', 'bg-surface-container', 'text-on-surface-variant'); });
+        btn.classList.add('bg-primary', 'text-on-primary'); btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container', 'text-on-surface-variant');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) card.removeAttribute('hidden');
+          else card.setAttribute('hidden', '');
+        });
+      }));
+
+      const carousel = document.getElementById('projects-carousel');
+      const prevBtn = document.getElementById('scroll-prev-btn');
+      const nextBtn = document.getElementById('scroll-next-btn');
+      if (carousel && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => carousel.scrollBy({ left: -420, behavior: 'smooth' }));
+        nextBtn.addEventListener('click', () => carousel.scrollBy({ left: 420, behavior: 'smooth' }));
+      }
+
+      const modal = document.getElementById('detail-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCategory = document.getElementById('modal-category');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalImg = document.getElementById('modal-img');
+      function openModal(t, c, d, i) { modalTitle.textContent = t; modalCategory.textContent = c; modalDesc.textContent = d; modalImg.src = i; modalImg.alt = t; modal.removeAttribute('hidden'); }
+      projectCards.forEach(card => card.addEventListener('click', () => openModal(card.getAttribute('data-project-title'), card.getAttribute('data-project-category'), card.getAttribute('data-project-desc'), card.getAttribute('data-project-img'))));
+      const showreelBtn = document.getElementById('open-showreel-btn');
+      if (showreelBtn) showreelBtn.addEventListener('click', () => openModal('Paolo Cresto — Metodo & Visione', 'Showreel & Presentazione', 'Unisco grafica editoriale, prestampa e Intelligenza Artificiale generativa a una solida mentalità strategica e analitica maturata nella consulenza immobiliare e nel coaching sportivo AIF.', 'https://lh3.googleusercontent.com/aida/ALJJyrDO_kvb7eIWQRySVZhgxsKiKsqcOKaNcFSJ_wJlRklWUyH3phUEBFh02Vqv8NnxgAvADdTefjzdZEE8DUsZ3ulpp_tT6mAdzMjOX3bMavg987fUReE5zQN-15DxwPD8PjxJD02Atq2Z9ftFMK7ssBnlD32SDmvC0g2XN7tcNo4MahX_NpwjCHP4sSXoU7GfjiDQ8pUeQ5YbMwN-rmMWZzUdoxlf9WmS00-e3w63pMiSevFzZrioxABvgZpfPYgq'));
+      document.getElementById('close-modal-btn')?.addEventListener('click', () => modal.setAttribute('hidden', ''));
+      document.getElementById('modal-cta-link')?.addEventListener('click', () => modal.setAttribute('hidden', ''));
+      modal?.addEventListener('click', (e) => { if (e.target === modal) modal.setAttribute('hidden', ''); });
+
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('paolo.cresto1045@gmail.com').catch(() => {});
+        copyBtn.textContent = 'Copiata!'; setTimeout(() => { copyBtn.textContent = 'Copia'; }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>
